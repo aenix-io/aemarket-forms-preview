@@ -104,12 +104,6 @@ FOOT = """</main>
     // The embed reads data-theme from its container once, when it mounts;
     // switching the page theme sets it on the container and the mounted form.
     document.querySelectorAll("[data-aemarket-form], .aemarket-form").forEach(function (el) { el.setAttribute("data-theme", t); });
-    document.querySelectorAll("iframe[data-form-frame]").forEach(function (f) {
-      var u = new URL(f.getAttribute("data-src"));
-      u.searchParams.set("theme", t);
-      f.setAttribute("data-src", u.toString());
-      if (f.getAttribute("src")) f.setAttribute("src", u.toString());
-    });
     document.querySelectorAll("a[data-hosted]").forEach(function (a) {
       var u = new URL(a.href); u.searchParams.set("theme", t); a.href = u.toString();
     });
@@ -120,22 +114,11 @@ FOOT = """</main>
     apply(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
   apply(document.documentElement.getAttribute("data-theme"));
-  var frame = document.querySelector("details.frame");
-  if (frame) {
-    frame.addEventListener("toggle", function () {
-      var f = frame.querySelector("iframe");
-      if (frame.open && !f.getAttribute("src")) f.setAttribute("src", f.getAttribute("data-src"));
-    });
-    window.addEventListener("message", function (e) {
-      if (e.origin !== "%SERVER%" || !e.data || e.data.type !== "aemarket-form-height") return;
-      frame.querySelector("iframe").style.height = e.data.height + "px";
-    });
-  }
 })();
 </script>
 </body>
 </html>
-""".replace("%SERVER%", SERVER)
+"""
 
 
 def index():
@@ -177,10 +160,6 @@ def form_page(group, slug, title, where):
       <noscript><a href="{hosted}">Open the form</a></noscript>
     </div>
   </div>
-  <details class="frame">
-    <summary>The same form in a frame (<code>?embed=1</code>)</summary>
-    <iframe data-form-frame title="{html.escape(title)}" data-src="{hosted}?embed=1&amp;theme=dark&amp;title=0"></iframe>
-  </details>
 </section>
 <script src="{SERVER}/f/{slug}.js" async></script>
 """ + FOOT

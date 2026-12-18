@@ -4,7 +4,7 @@ A test page for the website forms of [aemarket](https://github.com/aenix-io/aema
 
 Page: https://aenix-io.github.io/aemarket-forms-preview/
 
-Every form is loaded live from the staging CRM at `https://aemarket.workshop.aenix.io` with the same embed snippet the site will use, so a submission from this page creates a real record there. Each form page has a light and dark theme switch, the same form in a frame (`?embed=1`) and a link to the form's own hosted page (`/f/<slug>`).
+Every form is loaded live from the staging CRM at `https://aemarket.workshop.aenix.io` with the same embed snippet the site will use, so a submission from this page creates a real record there. Each form page has a light and dark theme switch and a link to the form's own hosted page (`/f/<slug>`).
 
 The forms are grouped by the aenix.io page they replace: Contact (`discovery`, `demo`), Partners (`partner`), the Kubernetes Deep Dive course (`course`) and Resources (six downloadable guides and checklists).
 
